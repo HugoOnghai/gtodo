@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gtodo"
+version = "0.1.0"
+description = "Add Google Tasks from a todo.txt-style line"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "You", email = "you@example.com" }]
+license = { text = "MIT" }
+dependencies = [
+  "google-api-python-client>=2.140.0",
+  "google-auth-oauthlib>=1.2.0",
+  "python-dateutil>=2.9.0.post0"
+]
+
+[project.scripts]
+gtodo = "gtodo.cli:main"
+
+[tool.uv]
+# Create a local .venv in the project root
+managed = true
+python-preference = "system"  # or "managed" if you want uv to install a Python toolchain
+
+[tool.uv.workspace]
+members = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18.2",
+    "ruff>=0.13.2",
+    "types-python-dateutil>=2.9.0.20250822",
+]
+

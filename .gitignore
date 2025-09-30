@@ -1,0 +1,33 @@
+# venv & cache
+.venv/
+__pycache__/
+*.pyc
+
+# uv
+uv.lock
+
+# Credentials (DO NOT COMMIT)
+client_secret.json
+token.json
+
+# Local config
+.config/
+
+# packaging / build artifacts
+*.egg-info/
+gtodo.egg-info/
+build/
+dist/
+*.egg
+
+# virtualenvs and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.Python
+
+# local auth files (example)
+client_secret.json
+token.json
